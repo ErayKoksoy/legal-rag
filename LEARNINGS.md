@@ -1,0 +1,53 @@
+# LEARNINGS
+
+Wat ik tijdens dit project deed, wat goed en slecht werkte, en wat ik leerde.
+
+## Aanpak
+
+- Gebouwd met AI-begeleiding (Claude) stap voor stap, in VS Code op Windows.
+- Stack: TypeScript, Node, Zod, Ollama (lokaal model).
+- Testdata: alleen publieke of zelfbedachte teksten, nooit echte vertrouwelijke documenten.
+
+## Dag 1: LLM-basis
+
+### Gedaan
+
+- Repo opgezet met Git, TypeScript, `tsx` en npm, en gepusht naar GitHub.
+- Streaming CLI (`src/index.ts`): antwoord verschijnt woord voor woord in de terminal.
+- Structured output met Zod (`src/structured.ts`): een contractclausule analyseren naar een vast JSON-formaat.
+- Tool call (`src/tool.ts`): een rekenmachine-tool die het model zelf kan aanroepen.
+
+### Keuze: lokaal model in plaats van Claude API
+
+De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, dus ik gebruik Ollama met `qwen2.5:7b` op mijn eigen pc (16 GB RAM, zonder aparte videokaart).
+
+- Voordeel: gratis, en documentdata verlaat mijn machine niet. Dat past bij een security-gerichte juridische context.
+- Nadeel: trager en minder nauwkeurig dan een groot model.
+- De LLM-concepten (streaming, structured output, tool calls) zijn hetzelfde. Wisselen naar de Claude API is later een kleine aanpassing.
+
+### Wat goed werkte
+
+- `tsx` draait TypeScript direct, zonder buildstap, dus de feedbackloop is kort.
+- Streaming met `for await` was met een paar regels klaar.
+- Een Zod-schema omzetten naar JSON-schema (`z.toJSONSchema`) en doorgeven aan Ollama gaf output in de juiste vorm.
+- Zod als controle achteraf (`.parse`) geeft zekerheid dat mijn code met geldig getypeerde data werkt.
+
+### Wat misging of tegenviel
+
+- **`ollama` niet herkend na installatie.** Mijn VS Code-terminal stond al open vóór de installatie en kende het nieuwe commando niet. Oplossing: VS Code helemaal afsluiten en opnieuw openen.
+- **`package.json` en `tsconfig.json`** hadden nieuwe standaardwaarden (TypeScript 7). `"types": []` moest naar `["node"]`, anders worden Node-types niet herkend. `"type": "module"` was nodig voor `import`-syntax.
+- **Het model verzon een term.** Bij de clausule-analyse schreef het "Freedamn clause", een woord dat niet bestaat. Het laatste aandachtspunt was ook algemeen advies, geen aandachtspunt over de clausule.
+- **Tool call met verkeerde invoer.** Voor een btw-berekening gaf het model `21` door in plaats van `0.21`. De tool rekende correct met die invoer (1.013.250). Het eindantwoord noemde toch 10.132,50 euro. Het model had het toolresultaat dus zelf aangepast, terwijl mijn system-prompt zei dat het nooit zelf mag rekenen.
+
+### Wat ik leerde
+
+- **Zod controleert de vorm, niet de inhoud.** Een geldig object kan inhoudelijk fout zijn. Daarom is RAG met bronvermelding zinvol: de gebruiker kan nagaan waar een antwoord vandaan komt.
+- **Een tool call garandeert niet dat het model de juiste argumenten kiest.** Tooldescriptions moeten expliciet zijn over eenheden en formaten.
+- **Een model kan een toolresultaat negeren of stilletjes aanpassen**, ook als de instructies dat verbieden. Je kunt het niet blind vertrouwen om een resultaat letterlijk over te nemen.
+- **Het model voert zelf niets uit.** Het vraagt om een tool, mijn code voert die uit en stuurt het resultaat terug. Dat is hetzelfde patroon als bij agents en MCP.
+- Een klein lokaal model maakt meer fouten in juridisch Nederlands dan een groot model, en gedraagt zich niet bij elke run hetzelfde.
+- Een API-key hoort alleen in `.env`, en `.env` hoort in `.gitignore`.
+
+## Volgende stappen
+
+- Dag 2: Docker Compose met Postgres + pgvector, chunking en zoeken op cosine similarity met `nomic-embed-text`.
