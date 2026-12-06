@@ -7,7 +7,8 @@
     "dev": "tsx src/index.ts",
     "structured": "tsx src/structured.ts",
     "tool": "tsx src/tool.ts",
-    "ingest": "tsx src/ingest.ts"
+    "ingest": "tsx src/ingest.ts",
+    "search": "tsx src/search.ts"
   },
   "keywords": [],
   "author": "",
