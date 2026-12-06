@@ -51,3 +51,19 @@ De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, 
 ## Volgende stappen
 
 - Dag 2: Docker Compose met Postgres + pgvector, chunking en zoeken op cosine similarity met `nomic-embed-text`.
+
+## Dag 2: Embeddings en pgvector
+
+### Gedaan
+
+- Postgres met pgvector via Docker Compose, tabel `chunks` met HNSW-index.
+- Chunking (~600 tokens met overlap), embeddings lokaal met `nomic-embed-text` via Ollama.
+- Ingest-script en zoekfunctie (top-5 op cosine similarity).
+
+### Geleerd
+
+- Zoeken op betekenis vond artikel 33 (datalekmelding) op een vraag in eigen woorden.
+- Vector search geeft altijd een top-5 terug, ook als het antwoord er niet in staat. Een vraag over parkeerboetes scoorde 0,665, een echte treffer 0,708. Een vaste scoredrempel is daarom onbetrouwbaar.
+- Daarom is de prompt-regel "zeg dat het er niet in staat" nodig, naast bronvermelding.
+- `nomic-embed-text` heeft prefixen nodig (`search_document:` en `search_query:`).
+- Zoeken op betekenis kan hybrid search (met trefwoorden) nodig hebben voor exacte termen zoals artikelnummers.
