@@ -8,13 +8,17 @@
     "structured": "tsx src/structured.ts",
     "tool": "tsx src/tool.ts",
     "ingest": "tsx src/ingest.ts",
-    "search": "tsx src/search.ts"
+    "search": "tsx src/search.ts",
+    "server": "tsx watch src/server.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.9",
+    "fastify": "^5.12.8",
     "ollama": "^0.6.4",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
