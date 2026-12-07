@@ -67,3 +67,10 @@ De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, 
 - Daarom is de prompt-regel "zeg dat het er niet in staat" nodig, naast bronvermelding.
 - `nomic-embed-text` heeft prefixen nodig (`search_document:` en `search_query:`).
 - Zoeken op betekenis kan hybrid search (met trefwoorden) nodig hebben voor exacte termen zoals artikelnummers.
+
+## Dag 3: RAG-backend (in uitvoering)
+
+- `/ask` werkt: retrieval, prompt met genummerde bronnen en antwoord met bronnen.
+- Datalek-vraag: inhoud correct (72 uur, uitzondering bij laag risico), maar het model citeerde [1] terwijl de zin in bron [3] stond. Juist antwoord, verkeerd bronnummer.
+- Les: een model kan een goed antwoord geven met een onjuiste bronvermelding. De vlag "geciteerd" controleert alleen of een nummer genoemd wordt, niet of het klopt. Gebruikers moeten de volledige passage kunnen inzien.
+- Ook nodig: `num_ctx: 8192`, omdat Ollama standaard een klein contextvenster gebruikt en anders stil afkapt.
