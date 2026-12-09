@@ -9,7 +9,8 @@
     "tool": "tsx src/tool.ts",
     "ingest": "tsx src/ingest.ts",
     "search": "tsx src/search.ts",
-    "server": "tsx watch src/server.ts"
+    "server": "tsx watch src/server.ts",
+    "ask-stream": "tsx src/test-stream.ts"
   },
   "keywords": [],
   "author": "",
