@@ -74,3 +74,7 @@ De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, 
 - Datalek-vraag: inhoud correct (72 uur, uitzondering bij laag risico), maar het model citeerde [1] terwijl de zin in bron [3] stond. Juist antwoord, verkeerd bronnummer.
 - Les: een model kan een goed antwoord geven met een onjuiste bronvermelding. De vlag "geciteerd" controleert alleen of een nummer genoemd wordt, niet of het klopt. Gebruikers moeten de volledige passage kunnen inzien.
 - Ook nodig: `num_ctx: 8192`, omdat Ollama standaard een klein contextvenster gebruikt en anders stil afkapt.
+
+- Streaming via SSE: events `bronnen`, `token` en `klaar`. Bronnen worden getoond voordat het model begint, zodat de gebruiker niet naar een leeg scherm kijkt (een antwoord op CPU duurt tientallen seconden).
+- Prompt aangescherpt ("noem alleen het nummer van de bron waarin de informatie letterlijk staat"): het model citeert nu de juiste bron [3] voor de 72 uur-vraag.
+- Vraag zonder antwoord in de documenten (parkeerboete): het model zegt correct dat het niet in de bronnen staat.
