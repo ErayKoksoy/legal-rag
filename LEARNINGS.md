@@ -73,8 +73,11 @@ De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, 
 - `/ask` werkt: retrieval, prompt met genummerde bronnen en antwoord met bronnen.
 - Datalek-vraag: inhoud correct (72 uur, uitzondering bij laag risico), maar het model citeerde [1] terwijl de zin in bron [3] stond. Juist antwoord, verkeerd bronnummer.
 - Les: een model kan een goed antwoord geven met een onjuiste bronvermelding. De vlag "geciteerd" controleert alleen of een nummer genoemd wordt, niet of het klopt. Gebruikers moeten de volledige passage kunnen inzien.
-- Ook nodig: `num_ctx: 8192`, omdat Ollama standaard een klein contextvenster gebruikt en anders stil afkapt.
 
 - Streaming via SSE: events `bronnen`, `token` en `klaar`. Bronnen worden getoond voordat het model begint, zodat de gebruiker niet naar een leeg scherm kijkt (een antwoord op CPU duurt tientallen seconden).
 - Prompt aangescherpt ("noem alleen het nummer van de bron waarin de informatie letterlijk staat"): het model citeert nu de juiste bron [3] voor de 72 uur-vraag.
 - Vraag zonder antwoord in de documenten (parkeerboete): het model zegt correct dat het niet in de bronnen staat.
+
+- Upload-endpoint (txt en PDF): PDF's worden per pagina gelezen en per pagina gechunkt, zodat het paginanummer exact klopt. Nadeel: een alinea over een paginagrens wordt gesplitst.
+- Embeddings worden eerst gemaakt en pas daarna in één transactie opgeslagen, zodat een fout geen half document achterlaat.
+- Upload-endpoint heeft limieten (20 MB, 1 bestand) en geeft duidelijke statuscodes. Er is nog geen authenticatie, dus alleen geschikt voor lokaal gebruik.
