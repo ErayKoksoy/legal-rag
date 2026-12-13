@@ -1,19 +1,34 @@
 import { useEffect, useState } from "react";
 import { haalDocumenten, type DocumentInfo } from "./api";
+import Upload from "./Upload";
 
 export default function App() {
   const [documenten, setDocumenten] = useState<DocumentInfo[]>([]);
   const [laden, setLaden] = useState(true);
   const [fout, setFout] = useState<string | null>(null);
+  const [versie, setVersie] = useState(0);
 
   useEffect(() => {
+    let actueel = true;
+
     haalDocumenten()
-      .then(setDocumenten)
-      .catch(() =>
-        setFout("Kan de server niet bereiken. Draait `npm run server`?"),
-      )
-      .finally(() => setLaden(false));
-  }, []);
+      .then((lijst) => {
+        if (!actueel) return;
+        setDocumenten(lijst);
+        setFout(null);
+      })
+      .catch(() => {
+        if (!actueel) return;
+        setFout("Kan de server niet bereiken. Draait `npm run server`?");
+      })
+      .finally(() => {
+        if (actueel) setLaden(false);
+      });
+
+    return () => {
+      actueel = false;
+    };
+  }, [versie]);
 
   return (
     <main>
@@ -21,6 +36,8 @@ export default function App() {
 
       <section className="kaart">
         <h2>Documenten</h2>
+        <Upload onKlaar={() => setVersie((v) => v + 1)} />
+
         {laden && <p className="stil">Laden...</p>}
         {fout && <p className="fout">{fout}</p>}
         {!laden && !fout && documenten.length === 0 && (
