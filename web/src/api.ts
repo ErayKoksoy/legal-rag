@@ -29,3 +29,63 @@ export async function uploadDocument(file: File): Promise<UploadResultaat> {
   }
   return res.json();
 }
+
+export type Bron = {
+  nummer: number;
+  document_naam: string;
+  pagina: number | null;
+  chunk_index: number;
+  score: number;
+  geciteerd: boolean;
+  tekst: string;
+};
+
+type Handlers = {
+  onBronnen: (bronnen: Bron[]) => void;
+  onToken: (tekst: string) => void;
+  onKlaar: (antwoord: string, bronnen: Bron[]) => void;
+};
+
+export async function stelVraag(
+  vraag: string,
+  handlers: Handlers,
+  signal?: AbortSignal,
+): Promise<void> {
+  const res = await fetch(`${API_URL}/ask/stream`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ vraag }),
+    signal,
+  });
+
+  if (!res.ok || !res.body) {
+    const body = await res.json().catch(() => null);
+    throw new Error(body?.fout ?? "Vraag stellen mislukt");
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    let einde: number;
+    while ((einde = buffer.indexOf("\n\n")) !== -1) {
+      const blok = buffer.slice(0, einde);
+      buffer = buffer.slice(einde + 2);
+
+      const naam = blok.match(/^event: (.*)$/m)?.[1];
+      const json = blok.match(/^data: (.*)$/m)?.[1];
+      if (!naam || !json) continue;
+      const data = JSON.parse(json);
+
+      if (naam === "bronnen") handlers.onBronnen(data.bronnen);
+      else if (naam === "token") handlers.onToken(data.tekst);
+      else if (naam === "klaar") handlers.onKlaar(data.antwoord, data.bronnen);
+      else if (naam === "fout") throw new Error(data.bericht);
+    }
+  }
+}

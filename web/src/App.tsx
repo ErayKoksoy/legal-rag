@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { haalDocumenten, type DocumentInfo } from "./api";
 import Upload from "./Upload";
+import Chat from "./Chat";
 
 export default function App() {
   const [documenten, setDocumenten] = useState<DocumentInfo[]>([]);
@@ -52,6 +53,7 @@ export default function App() {
           ))}
         </ul>
       </section>
+      <Chat heeftDocumenten={documenten.length > 0} />
     </main>
   );
 }

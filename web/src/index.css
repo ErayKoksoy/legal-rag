@@ -33,3 +33,52 @@ main {
 .succes {
   color: #067647;
 }
+
+.berichten {
+  max-height: 480px;
+  overflow-y: auto;
+  margin: 12px 0;
+}
+
+.bericht {
+  margin-bottom: 20px;
+}
+
+.vraag {
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.antwoord {
+  white-space: pre-wrap;
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.invoer {
+  display: flex;
+  gap: 8px;
+}
+
+.invoer input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #c4c9d0;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.invoer button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.invoer button:disabled {
+  background: #9aa4b2;
+  cursor: not-allowed;
+}
