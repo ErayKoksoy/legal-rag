@@ -82,3 +82,60 @@ main {
   background: #9aa4b2;
   cursor: not-allowed;
 }
+
+.verwijzing {
+  border: none;
+  background: #e0e7ff;
+  color: #1d4ed8;
+  border-radius: 4px;
+  padding: 0 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.verwijzing:hover {
+  background: #c7d2fe;
+}
+
+.bronnen {
+  margin-top: 8px;
+}
+
+.bron {
+  border: 1px solid #dde1e6;
+  border-radius: 6px;
+  margin: 6px 0;
+}
+
+.bron-open {
+  border-color: #1d4ed8;
+}
+
+.bron-kop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.passage {
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid #dde1e6;
+  background: #f9fafb;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.kleintje {
+  font-size: 0.8rem;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { stelVraag, type Bron } from "./api";
+import Antwoord from "./Antwoord";
 
 type Bericht = {
   id: number;
@@ -107,18 +108,14 @@ export default function Chat({
               </p>
             )}
 
-            {b.antwoord && <p className="antwoord">{b.antwoord}</p>}
-            {b.status === "fout" && <p className="fout">{b.fout}</p>}
-
-            {b.status === "klaar" && b.bronnen.length > 0 && (
-              <p className="stil">
-                Bronnen:{" "}
-                {b.bronnen
-                  .filter((x) => x.geciteerd)
-                  .map((x) => `[${x.nummer}] ${x.document_naam}`)
-                  .join(", ") || "geen geciteerd"}
-              </p>
+            {b.antwoord && (
+              <Antwoord
+                antwoord={b.antwoord}
+                bronnen={b.bronnen}
+                klaar={b.status === "klaar"}
+              />
             )}
+            {b.status === "fout" && <p className="fout">{b.fout}</p>}
           </div>
         ))}
         <div ref={eindeRef} />
