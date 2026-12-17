@@ -81,3 +81,11 @@ De Anthropic API werkt met betaald prepaid tegoed. Ik wilde geen geld uitgeven, 
 - Upload-endpoint (txt en PDF): PDF's worden per pagina gelezen en per pagina gechunkt, zodat het paginanummer exact klopt. Nadeel: een alinea over een paginagrens wordt gesplitst.
 - Embeddings worden eerst gemaakt en pas daarna in één transactie opgeslagen, zodat een fout geen half document achterlaat.
 - Upload-endpoint heeft limieten (20 MB, 1 bestand) en geeft duidelijke statuscodes. Er is nog geen authenticatie, dus alleen geschikt voor lokaal gebruik.
+
+## Dag 4: React-frontend
+
+- Vite + React + TypeScript. Streaming via `fetch` en een eigen SSE-parser, omdat `EventSource` alleen GET ondersteunt.
+- Bronnen zijn klikbaar: `[3]` in het antwoord wordt een knop die de volledige passage toont. Zo kan de gebruiker zelf controleren of het bronnummer klopt, wat nodig is omdat het model soms een verkeerd nummer noemt.
+- Loading-states per fase (zoeken, model leest bronnen, schrijven) omdat het eerste woord op een CPU tientallen seconden kan duren.
+- Stop-knop breekt de fetch af en de server stopt daarna het model.
+- Validatie in de browser (type, grootte) is alleen voor het gemak. De echte controle staat op de server.
