@@ -165,6 +165,26 @@ db/init.sql       tabel + index
 data/avg.txt      testdata (publiek)
 ```
 
+## Voorbeeld
+
+### Vraag 1: het antwoord staat in het document
+
+> _Binnen hoeveel tijd moet een datalek gemeld worden?_
+
+Het antwoord verwijst naar bron `[3]`. Klik je erop, dan zie je de volledige passage uit artikel 33 en kun je zelf controleren of het klopt.
+
+| Antwoord met bronverwijzing                          | Bronpassage geopend                          |
+| ---------------------------------------------------- | -------------------------------------------- |
+| ![Antwoord met bronverwijzing](/images/image-01.png) | ![Bronpassage geopend](/images/image-02.png) |
+
+### Vraag 2: het antwoord staat niet in het document
+
+> _Hoeveel bedraagt de boete voor een parkeerovertreding?_
+
+Het model verzint niets en zegt dat het niet in de bronnen staat.
+
+![Model zegt dat het antwoord niet in de bronnen staat](/images/image-03.png)
+
 ## Meer lezen
 
 [LEARNINGS.md](LEARNINGS.md): wat goed ging, wat misging en wat ik leerde.
